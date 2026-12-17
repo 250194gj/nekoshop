@@ -26,6 +26,11 @@ public class staffProductController {
         this.productService = productService;
     }
 
+    @GetMapping("/staff")
+    public String staffHome() {
+        return "redirect:/staff/products/new";
+    }
+
     @GetMapping("/staff/products/new")
     public String newProduct(Model model) {
         model.addAttribute("product", new Product());

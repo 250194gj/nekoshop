@@ -1,10 +1,9 @@
-<!-- navibar-->
-<nav  th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark">
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-        <a class="navbar-brand"
-           th:href="@{/home}">
-            NekoShop
-        </a>
+        <a class="navbar-brand" th:href="@{/home}">NekoShop</a>
 
         <button class="navbar-toggler"
                 type="button"
@@ -17,14 +16,41 @@
         </button>
 
         <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                 <li class="nav-item">
-                    <a class="nav-link active"
-                       th:href="@{/home}">
-                        商品一覧
-                    </a>
+                    <a class="nav-link" th:href="@{/home}">商品一覧</a>
+                </li>
+
+                <!-- Chỉ ADMIN hoặc STAFF thấy -->
+                <li class="nav-item"
+                    th:if="${session.role != null and (session.role.name() == 'ADMIN' or session.role.name() == 'STAFF')}">
+                    <a class="nav-link" th:href="@{/staff/products/new}">商品追加</a>
+                </li>
+
+                <!-- Chỉ ADMIN thấy -->
+                <li class="nav-item"
+                    th:if="${session.role != null and session.role.name() == 'ADMIN'}">
+                    <a class="nav-link" th:href="@{/admin}">管理画面</a>
+                </li>
+
+                <!-- Chưa đăng nhập -->
+                <li class="nav-item" th:if="${session.loginUser == null}">
+                    <a class="nav-link" th:href="@{/login}">ログイン</a>
+                </li>
+                <li class="nav-item" th:if="${session.loginUser == null}">
+                    <a class="btn btn-outline-light btn-sm ms-lg-2" th:href="@{/register}">新規登録</a>
+                </li>
+
+                <!-- Đã đăng nhập -->
+                <li class="nav-item" th:if="${session.loginUser != null}">
+                    <span class="nav-link text-warning" th:text="${session.loginUser.name}">ユーザー</span>
+                </li>
+                <li class="nav-item" th:if="${session.loginUser != null}">
+                    <a class="btn btn-outline-light btn-sm" th:href="@{/logout}">ログアウト</a>
                 </li>
             </ul>
         </div>
     </div>
 </nav>
+</body>
+</html>

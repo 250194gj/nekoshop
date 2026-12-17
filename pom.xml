@@ -122,6 +122,16 @@
             <version>8.21.0</version>
         </dependency>
 
+        <!-- ============================== -->
+        <!-- BCRYPT -->
+        <!-- ============================== -->
+
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>0.4</version>
+        </dependency>
+
     </dependencies>
 
 
